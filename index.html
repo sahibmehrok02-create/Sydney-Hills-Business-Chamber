@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sydney Hills Business Chamber — Connect. Grow. Thrive.</title>
+<meta name="description" content="The Sydney Hills region's peak business organisation. Networking, education, mentoring and advocacy for local businesses in Norwest and the Hills District.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#0c3b2e;
+  --forest-deep:#072a20;
+  --moss:#1f6b50;
+  --sage:#6f9d83;
+  --cream:#f7f3e9;
+  --cream-deep:#efe8d6;
+  --gold:#c69749;
+  --gold-bright:#e0ae5a;
+  --ink:#10241c;
+  --paper:#fffdf8;
+  --shadow:rgba(12,59,46,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Hanken Grotesk',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:400;line-height:1.08;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.eyebrow{
+  font-family:'Hanken Grotesk',sans-serif;
+  text-transform:uppercase;letter-spacing:.28em;
+  font-size:.72rem;font-weight:600;color:var(--gold);
+  display:inline-flex;align-items:center;gap:.7em;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);display:inline-block}
+
+/* ---------- NAV ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:22px 0;transition:.45s cubic-bezier(.4,0,.2,1);
+}
+header.scrolled{
+  padding:12px 0;background:rgba(247,243,233,.86);
+  backdrop-filter:blur(18px);box-shadow:0 1px 0 rgba(12,59,46,.08);
+}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:13px;color:var(--forest)}
+.brand .mark{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--forest);position:relative;flex:none;
+  display:grid;place-items:center;overflow:hidden;
+}
+.brand .mark svg{width:24px;height:24px}
+.brand .name{font-family:'Fraunces',serif;font-size:1.18rem;line-height:1.05;color:var(--forest)}
+.brand .name span{display:block;font-family:'Hanken Grotesk';font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--moss);font-weight:600;margin-top:2px}
+header.scrolled .brand .name,header.scrolled .brand{color:var(--forest)}
+.navlinks{display:flex;align-items:center;gap:36px}
+.navlinks a{font-size:.92rem;font-weight:500;color:var(--forest);position:relative;opacity:.85;transition:.3s}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:.3s}
+.navlinks a:hover{opacity:1}.navlinks a:hover::after{width:100%}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:13px 26px;border-radius:100px;font-weight:600;font-size:.92rem;
+  background:var(--gold);color:var(--forest-deep);
+  transition:.35s cubic-bezier(.34,1.56,.64,1);border:none;cursor:pointer;
+  box-shadow:0 6px 20px rgba(198,151,73,.35);
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(198,151,73,.45);background:var(--gold-bright)}
+.btn svg{width:15px;height:15px;transition:.3s}
+.btn:hover svg{transform:translate(3px)}
+.btn-ghost{background:transparent;color:var(--forest);border:1.5px solid rgba(12,59,46,.25);box-shadow:none}
+.btn-ghost:hover{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.btn-light{background:var(--cream);color:var(--forest-deep);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.btn-light:hover{background:#fff}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--forest)}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  padding:160px 0 90px;color:var(--cream);overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:slowzoom 18s ease-out forwards}
+@keyframes slowzoom{to{transform:scale(1)}}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,rgba(7,42,32,.94) 18%,rgba(7,42,32,.78) 48%,rgba(7,42,32,.35) 100%);
+}
+.hero-grain{position:absolute;inset:0;z-index:-1;opacity:.5;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");}
+.hero-content{max-width:840px;position:relative}
+.hero h1{font-size:clamp(2.9rem,7vw,5.6rem);font-weight:300;margin:24px 0 26px}
+.hero h1 em{font-style:italic;color:var(--gold-bright);font-weight:400}
+.hero p{font-size:clamp(1.05rem,1.8vw,1.32rem);max-width:560px;opacity:.92;font-weight:300;margin-bottom:38px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-loc{
+  position:absolute;right:0;bottom:90px;text-align:right;
+  font-size:.85rem;letter-spacing:.05em;opacity:.8;line-height:1.9;
+}
+.hero-loc strong{display:block;font-family:'Fraunces';font-size:1.05rem;letter-spacing:0;color:var(--gold-bright);font-weight:500}
+.scroll-hint{
+  position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;opacity:.7;
+}
+.scroll-hint .line{width:1px;height:42px;background:var(--gold-bright);position:relative;overflow:hidden}
+.scroll-hint .line::after{content:"";position:absolute;top:-50%;left:0;width:100%;height:50%;background:var(--cream);animation:scrolldot 1.9s ease-in-out infinite}
+@keyframes scrolldot{0%{top:-50%}60%,100%{top:100%}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(38px);transition:1s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.22s}.d3{transition-delay:.34s}.d4{transition-delay:.46s}
+
+/* ---------- STATS ---------- */
+.stats{background:var(--forest);color:var(--cream);padding:0}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat{padding:54px 30px;text-align:center;border-right:1px solid rgba(255,255,255,.1);position:relative}
+.stat:last-child{border-right:none}
+.stat .num{font-family:'Fraunces';font-size:clamp(2.4rem,4vw,3.4rem);font-weight:400;color:var(--gold-bright);line-height:1}
+.stat .lbl{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;opacity:.78;margin-top:12px;font-weight:500}
+
+/* ---------- SECTION GENERIC ---------- */
+section{position:relative}
+.sec{padding:120px 0}
+.sec-head{max-width:720px;margin-bottom:64px}
+.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.5rem);font-weight:300;margin:18px 0 0;color:var(--forest)}
+.sec-head h2 em{font-style:italic;color:var(--moss)}
+.lead{font-size:1.15rem;color:#3a4a42;margin-top:22px;font-weight:300}
+
+/* ---------- ABOUT ---------- */
+.about{background:var(--paper)}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
+.about-text p{margin-bottom:20px;color:#3a4a42;font-size:1.05rem}
+.about-text p.big{font-family:'Fraunces';font-size:1.5rem;color:var(--forest);font-weight:300;line-height:1.4;font-style:italic}
+.about-visual{position:relative}
+.about-visual .main-img{border-radius:14px;overflow:hidden;box-shadow:0 30px 60px var(--shadow);aspect-ratio:4/5}
+.about-visual .main-img img{width:100%;height:100%;object-fit:cover}
+.about-visual .float-card{
+  position:absolute;bottom:-32px;left:-36px;background:var(--forest);color:var(--cream);
+  padding:26px 30px;border-radius:14px;box-shadow:0 20px 44px rgba(12,59,46,.4);max-width:230px;
+}
+.about-visual .float-card .num{font-family:'Fraunces';font-size:2.6rem;color:var(--gold-bright);line-height:1}
+.about-visual .float-card p{font-size:.9rem;opacity:.85;margin-top:6px}
+.about-visual .badge{
+  position:absolute;top:-26px;right:-26px;width:108px;height:108px;border-radius:50%;
+  background:var(--gold);display:grid;place-items:center;text-align:center;color:var(--forest-deep);
+  font-weight:700;font-size:.7rem;letter-spacing:.1em;line-height:1.4;text-transform:uppercase;
+  box-shadow:0 14px 30px rgba(198,151,73,.5);animation:spinbadge 26s linear infinite;
+}
+@keyframes spinbadge{to{transform:rotate(360deg)}}
+.about-visual .badge span{font-family:'Fraunces';font-size:1.7rem;display:block;letter-spacing:0;text-transform:none}
+
+/* ---------- OFFERINGS ---------- */
+.offer{background:var(--cream)}
+.offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.card{
+  position:relative;border-radius:16px;overflow:hidden;min-height:420px;
+  display:flex;align-items:flex-end;color:var(--cream);isolation:isolate;
+  box-shadow:0 14px 36px var(--shadow);transition:.5s cubic-bezier(.16,1,.3,1);
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(12,59,46,.28)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:.8s cubic-bezier(.16,1,.3,1)}
+.card:hover img{transform:scale(1.07)}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,42,32,0) 30%,rgba(7,42,32,.55) 62%,rgba(7,42,32,.94) 100%)}
+.card-body{padding:38px 36px}
+.card .tag{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-bright);font-weight:600}
+.card h3{font-size:1.9rem;font-weight:400;margin:12px 0 12px}
+.card p{font-size:.98rem;opacity:.9;font-weight:300;max-width:90%}
+.card .more{margin-top:20px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;color:var(--gold-bright);opacity:0;transform:translateY(10px);transition:.4s}
+.card:hover .more{opacity:1;transform:none}
+.card .more svg{width:15px;height:15px}
+.card.wide{grid-column:span 2;min-height:320px}
+
+/* ---------- PROGRAMS ---------- */
+.programs{background:var(--forest-deep);color:var(--cream);overflow:hidden}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:50px;border-top:1px solid rgba(255,255,255,.12)}
+.prog{
+  padding:42px 34px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);
+  transition:.4s;cursor:default;position:relative;
+}
+.prog:nth-child(3n){border-right:none}
+.prog:hover{background:rgba(198,151,73,.1)}
+.prog .ico{width:46px;height:46px;border-radius:11px;background:rgba(198,151,73,.18);display:grid;place-items:center;color:var(--gold-bright);margin-bottom:20px}
+.prog .ico svg{width:23px;height:23px}
+.prog h4{font-size:1.32rem;font-weight:400;color:var(--cream)}
+.prog p{font-size:.92rem;opacity:.72;margin-top:9px;font-weight:300}
+
+/* ---------- TESTIMONIALS ---------- */
+.testi{background:var(--paper)}
+.testi-rating{display:flex;align-items:center;gap:18px;margin-top:26px;flex-wrap:wrap}
+.gbadge{display:flex;align-items:center;gap:13px;background:var(--cream);padding:12px 20px;border-radius:100px;box-shadow:0 6px 18px var(--shadow)}
+.gbadge .g{font-family:'Fraunces';font-size:1.7rem;color:var(--forest);font-weight:500}
+.stars{color:var(--gold);font-size:1.05rem;letter-spacing:2px}
+.gbadge small{color:#5a6a62;font-size:.82rem}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:60px}
+.quote{
+  background:var(--cream);border-radius:16px;padding:36px 34px;position:relative;
+  border:1px solid var(--cream-deep);transition:.5s cubic-bezier(.16,1,.3,1);
+}
+.quote:hover{transform:translateY(-6px);box-shadow:0 22px 46px var(--shadow);border-color:var(--gold)}
+.quote .mk{font-family:'Fraunces';font-size:4rem;color:var(--gold);line-height:.6;opacity:.5;height:30px}
+.quote p{font-size:1rem;color:#36453d;font-weight:300;margin:14px 0 24px}
+.quote .who{display:flex;align-items:center;gap:14px;border-top:1px solid var(--cream-deep);padding-top:20px}
+.quote .who .av{width:46px;height:46px;border-radius:50%;background:var(--moss);color:var(--cream);display:grid;place-items:center;font-family:'Fraunces';font-size:1.2rem;flex:none}
+.quote .who b{font-weight:600;color:var(--forest);display:block;font-size:.96rem}
+.quote .who span{font-size:.82rem;color:#6a7a72}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;color:var(--cream);overflow:hidden;text-align:center}
+.cta-bg{position:absolute;inset:0;z-index:-2}
+.cta-bg img{width:100%;height:100%;object-fit:cover}
+.cta-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,42,32,.92),rgba(7,42,32,.92))}
+.cta .wrap{padding:130px 32px}
+.cta h2{font-size:clamp(2.3rem,5vw,4rem);font-weight:300;margin:20px auto 22px;max-width:780px}
+.cta h2 em{font-style:italic;color:var(--gold-bright)}
+.cta p{max-width:540px;margin:0 auto 40px;opacity:.9;font-size:1.1rem;font-weight:300}
+.cta-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- CONTACT / FOOTER ---------- */
+.foot{background:var(--forest);color:var(--cream);padding:90px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:60px}
+.foot .brand .name,.foot .brand{color:var(--cream)}
+.foot .mark{background:var(--gold)}
+.foot .mark svg path{stroke:var(--forest-deep)}
+.foot-col h5{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:20px;font-weight:600;font-family:'Hanken Grotesk'}
+.foot-col a,.foot-col p{display:block;color:rgba(247,243,233,.78);font-size:.94rem;margin-bottom:12px;transition:.3s}
+.foot-col a:hover{color:var(--gold-bright);transform:translateX(4px)}
+.foot-about p{color:rgba(247,243,233,.72);font-size:.96rem;font-weight:300;margin:18px 0 24px;max-width:300px}
+.socials{display:flex;gap:12px}
+.socials a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:var(--cream);transition:.35s}
+.socials a:hover{background:var(--gold);color:var(--forest-deep);border-color:var(--gold);transform:translateY(-3px)}
+.socials svg{width:17px;height:17px}
+.contact-line{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.contact-line svg{width:18px;height:18px;color:var(--gold-bright);flex:none;margin-top:3px}
+.contact-line span{font-size:.94rem;color:rgba(247,243,233,.85)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding:26px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.foot-bottom p{font-size:.84rem;color:rgba(247,243,233,.6)}
+.foot-bottom .links{display:flex;gap:24px}
+.foot-bottom .links a{font-size:.84rem;color:rgba(247,243,233,.6)}
+.foot-bottom .links a:hover{color:var(--gold-bright)}
+
+@media(max-width:980px){
+  .about-grid,.offer-grid,.testi-grid,.prog-grid,.foot-grid{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}.stat{border-bottom:1px solid rgba(255,255,255,.1)}
+  .prog{border-right:none}.card.wide{grid-column:auto}
+  .about-grid{gap:90px}.about-visual .float-card{left:0}
+  .navlinks{display:none}.menu-toggle{display:block}
+  .hero-loc{position:static;text-align:left;margin-top:50px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 22px}.sec{padding:80px 0}.cta .wrap{padding:90px 22px}
+  .stats-inner{grid-template-columns:1fr}.stat{border-right:none}
+  .testi-grid{margin-top:40px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 20 L9 8 L13 14 L17 5 L21 20" stroke="#e0ae5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="name">Sydney Hills<span>Business Chamber</span></span>
+    </a>
+    <nav class="navlinks">
+      <a href="#about">About</a>
+      <a href="#offer">What We Offer</a>
+      <a href="#programs">Programs</a>
+      <a href="#testi">Members</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="https://www.sydneyhillsbusiness.com.au/about/join-chamber/" target="_blank" rel="noopener noreferrer" class="btn">Become a Member <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button class="menu-toggle" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1920&q=80" alt="Business networking event">
+  </div>
+  <div class="hero-grain"></div>
+  <div class="wrap hero-content">
+    <span class="eyebrow reveal in">The Hills Region's Peak Business Body</span>
+    <h1 class="reveal in d1">Where local business <em>connects,</em> learns and <em>thrives.</em></h1>
+    <p class="reveal in d2">For over two decades we've brought the Sydney Hills business community together — through networking, education, mentoring and advocacy that helps your business grow.</p>
+    <div class="hero-cta reveal in d3">
+      <a href="https://www.sydneyhillsbusiness.com.au/about/join-chamber/" target="_blank" rel="noopener noreferrer" class="btn">Join the Chamber <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.sydneyhillsbusiness.com.au/about/about-membership/" target="_blank" rel="noopener noreferrer" class="btn btn-light">Explore Membership</a>
+    </div>
+    <div class="hero-loc reveal in d4">
+      Proudly based in
+      <strong>Norwest &amp; The Hills District</strong>
+      16 Brookhollow Ave, Norwest NSW 2153
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap"><div class="stats-inner">
+    <div class="stat reveal"><div class="num" data-count="20" data-suffix="+">0</div><div class="lbl">Years Serving the Hills</div></div>
+    <div class="stat reveal d1"><div class="num" data-count="400" data-suffix="+">0</div><div class="lbl">Member Businesses</div></div>
+    <div class="stat reveal d2"><div class="num" data-count="100" data-suffix="+">0</div><div class="lbl">Events Each Year</div></div>
+    <div class="stat reveal d3"><div class="num">5.0<span style="color:#fff;font-size:1.3rem">★</span></div><div class="lbl">Google Rating</div></div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <span class="eyebrow reveal">Who We Are</span>
+      <h2 class="reveal d1" style="font-family:Fraunces;font-size:clamp(2.1rem,4.4vw,3.5rem);font-weight:300;color:var(--forest);margin:18px 0 0">More than a chamber — <em style="font-style:italic;color:var(--moss)">a community.</em></h2>
+      <div class="reveal d2" style="margin-top:26px">
+        <p class="big">"This is more than a Business Chamber, it is a community. People here actually care."</p>
+        <p>The Sydney Hills Business Chamber is the region's peak business organisation, offering support, education, advice and advocacy. Our dedicated team is passionate about helping local businesses grow and develop.</p>
+        <p>From sole traders and trades to professionals, small and medium enterprises, large corporates and everything in between — our diverse membership is united by one thing: a desire to build genuine relationships and do better business, together.</p>
+        <a href="https://www.sydneyhillsbusiness.com.au/about/about-membership/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="margin-top:14px">Learn About Membership <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div class="about-visual reveal d2">
+      <div class="main-img">
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80" alt="Business professionals collaborating">
+      </div>
+      <div class="float-card">
+        <div class="num">400+</div>
+        <p>local businesses connected through our network</p>
+      </div>
+      <div class="badge"><div><span>20+</span>years</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERINGS -->
+<section class="sec offer" id="offer">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What We Offer</span>
+      <h2>Everything you need to <em>grow</em> a stronger business.</h2>
+      <p class="lead">Membership unlocks a year-round calendar of opportunities designed to expand your network, sharpen your skills and put your business in front of the right people.</p>
+    </div>
+    <div class="offer-grid">
+      <a class="card reveal" href="https://www.sydneyhillsbusiness.com.au/events-calendar/" target="_blank" rel="noopener noreferrer">
+        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80" alt="Networking event">
+        <div class="card-body">
+          <span class="tag">Networking</span>
+          <h3>Events &amp; Connections</h3>
+          <p>From business breakfasts and after-five drinks to industry lunches and information sessions — find the event that delivers real value and lasting relationships.</p>
+          <span class="more">Browse the calendar <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+      <a class="card reveal d1" href="https://www.sydneyhillsbusiness.com.au/events/education/" target="_blank" rel="noopener noreferrer">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80" alt="Workshop and education">
+        <div class="card-body">
+          <span class="tag">Education</span>
+          <h3>Workshops &amp; Skilling</h3>
+          <p>Practical, interactive workshops led by members with specialist expertise in sales, marketing, IT, innovation and finance — knowledge you can use the next morning.</p>
+          <span class="more">See what's on <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+      <a class="card reveal d2" href="https://www.sydneyhillsbusiness.com.au/myboard/" target="_blank" rel="noopener noreferrer">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80" alt="Mentoring meeting">
+        <div class="card-body">
+          <span class="tag">Mentoring</span>
+          <h3>MyBoard Mentoring</h3>
+          <p>An exclusive member privilege — small groups meeting fortnightly where long-term owners share their expertise so emerging leaders can learn, grow and be supported.</p>
+          <span class="more">Join a board <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+      <a class="card reveal d3" href="https://www.sydneyhillsbusiness.com.au/members/member-directory/" target="_blank" rel="noopener noreferrer">
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80" alt="Member directory">
+        <div class="card-body">
+          <span class="tag">Visibility</span>
+          <h3>Member Directory</h3>
+          <p>Get listed alongside hundreds of trusted local businesses and become discoverable to the people and partners actively looking for what you do.</p>
+          <span class="more">Find members <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="sec programs" id="programs">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:0">
+      <span class="eyebrow">Signature Programs</span>
+      <h2 style="color:var(--cream)">Initiatives that set the <em style="color:var(--gold-bright)">Hills apart.</em></h2>
+    </div>
+    <div class="prog-grid">
+      <a class="prog reveal" href="https://www.sydneyhillsbusiness.com.au/business-minds-podcasts/" target="_blank" rel="noopener noreferrer"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a3 3 0 003-3V6a3 3 0 00-6 0v5a3 3 0 003 3zM5 11a7 7 0 0014 0M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>Business Minds Podcast</h4><p>Conversations with the leaders, thinkers and doers shaping business in the Hills.</p></a>
+      <a class="prog reveal d1" href="https://www.sydneyhillsbusiness.com.au/connector-program/" target="_blank" rel="noopener noreferrer"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M16 6l-4 4-4-4M12 10v9M5 4h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="9" r="2" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="9" r="2" stroke="currentColor" stroke-width="1.8"/></svg></div><h4>Connector Program</h4><p>Purposeful introductions that turn first meetings into long-term business relationships.</p></a>
+      <a class="prog reveal d2" href="https://www.sydneyhillsbusiness.com.au/industry-leadership-ceo-lunches-program/" target="_blank" rel="noopener noreferrer"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>CEO Lunches</h4><p>Intimate, industry-leadership lunches connecting senior decision-makers across the region.</p></a>
+      <a class="prog reveal" href="https://www.sydneyhillsbusiness.com.au/shbc-women-in-business/" target="_blank" rel="noopener noreferrer"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h4>Women in Business</h4><p>A dedicated network championing and elevating women leaders across the Hills community.</p></a>
+      <a class="prog reveal d1" href="https://www.sydneyhillsbusiness.com.au/shbc-council-alliance/" target="_blank" rel="noopener noreferrer"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l9 4-9 4-9-4 9-4zM3 11l9 4 9-4M3 16l9 4 9-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>Council Alliance</h4><p>A long, productive partnership with The Hills Shire Council advocating for local business.</p></a>
+      <a class="prog reveal d2" href="https://www.sydneyhillsbusiness.com.au/psi-index/business-performance-sentiment-index_overview/" target="_blank" rel="noopener noreferrer"><div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13a9 9 0 0118 0M3 13v4a2 2 0 002 2h2v-6H3zm14 0v6h2a2 2 0 002-2v-4h-4z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h4>Business PSI Index</h4><p>The annual Performance &amp; Sentiment Index tracking the health of business across the Hills.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec testi" id="testi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">In Their Words</span>
+      <h2>Loved by the businesses <em>we serve.</em></h2>
+      <div class="testi-rating">
+        <div class="gbadge">
+          <svg width="22" height="22" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.9a5 5 0 01-2.2 3.3v2.8h3.6c2.1-2 3.2-4.9 3.2-7.9z"/><path fill="#34A853" d="M12 23c2.9 0 5.4-1 7.2-2.6l-3.6-2.8c-1 .7-2.3 1.1-3.6 1.1-2.8 0-5.1-1.9-6-4.4H2.3v2.9A11 11 0 0012 23z"/><path fill="#FBBC05" d="M6 14.3a6.6 6.6 0 010-4.2V7.2H2.3a11 11 0 000 9.9L6 14.3z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .5 4.1 1.6l3.1-3.1A11 11 0 002.3 7.2L6 10.1c.9-2.6 3.2-4.7 6-4.7z"/></svg>
+          <span class="g">5.0</span>
+          <div><div class="stars">★★★★★</div><small>Google Reviews</small></div>
+        </div>
+        <span style="color:#5a6a62;font-size:.95rem">Trusted by members across the Hills for over 20 years.</span>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="quote reveal">
+        <div class="mk">"</div>
+        <p>This is more than a Business Chamber, it is a community. People here actually care. Joining over seven years ago was a very positive move for my business — and led to great friendships, many of whom became clients.</p>
+        <div class="who"><div class="av">JD</div><div><b>John Drury</b><span>Long-standing Member</span></div></div>
+      </div>
+      <div class="quote reveal d1">
+        <div class="mk">"</div>
+        <p>Being involved in this Chamber has been one of the best decisions for my business. The members are supportive and engaging, and their programs have guided me through business and helped me make valuable, long-lasting connections.</p>
+        <div class="who"><div class="av">EY</div><div><b>Eyob Yesus</b><span>CEO, Icon Corporate Events</span></div></div>
+      </div>
+      <div class="quote reveal d2">
+        <div class="mk">"</div>
+        <p>The Hills Shire Council and the Chamber have enjoyed a long, highly productive relationship, working together to support our local business community to connect, grow stronger and thrive. I encourage every local business to join.</p>
+        <div class="who"><div class="av">MB</div><div><b>Dr Michelle Byrne</b><span>Mayor, The Hills Shire</span></div></div>
+      </div>
+      <div class="quote reveal">
+        <div class="mk">"</div>
+        <p>We cannot speak highly enough of the SHBC team and the opportunities they provide for engaging with likeminded businesses. They've greatly assisted in connecting us with the local community.</p>
+        <div class="who"><div class="av">MS</div><div><b>Marylou Stubbs</b><span>Senior Associate, 360HR</span></div></div>
+      </div>
+      <div class="quote reveal d1">
+        <div class="mk">"</div>
+        <p>Highly recommend any business in the Hills who want to improve sales and grow networks to join SHBC — and soon. Proactive, professional, and remarkably agile when it mattered most.</p>
+        <div class="who"><div class="av">PV</div><div><b>Peter Vickery</b><span>Managing Partner, NAB Business</span></div></div>
+      </div>
+      <div class="quote reveal d2">
+        <div class="mk">"</div>
+        <p>Since joining I have had nothing but value, support and connection with people who are a real plus to our organisation. Being part of the right networks is crucial for us — and the value add is truly both ways.</p>
+        <div class="who"><div class="av">GH</div><div><b>George Hawwa</b><span>Growth Director, Attention Experts</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="join">
+  <div class="cta-bg">
+    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1920&q=80" alt="Team meeting">
+  </div>
+  <div class="wrap">
+    <span class="eyebrow reveal" style="justify-content:center">Become a Member</span>
+    <h2 class="reveal d1">Your next great connection is <em>one event away.</em></h2>
+    <p class="reveal d2">Join hundreds of Hills businesses already growing through the Chamber. Whether you're a sole trader or a corporate, there's a place — and a network — waiting for you.</p>
+    <div class="cta-cta reveal d3">
+      <a href="https://www.sydneyhillsbusiness.com.au/about/join-chamber/" target="_blank" rel="noopener noreferrer" class="btn">Join Today <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="tel:0296593366" class="btn btn-light">Call (02) 9659 3366</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a href="#top" class="brand">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M3 20 L9 8 L13 14 L17 5 L21 20" stroke="#072a20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="name">Sydney Hills<span>Business Chamber</span></span>
+        </a>
+        <p>The Hills region's peak business organisation — supporting, educating and advocating for local business since the early 2000s.</p>
+        <div class="socials">
+          <a href="https://www.sydneyhillsbusiness.com.au/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2 0-3 1-3 3v2H9v3h2v6h3v-6h3l1-3h-4V9z"/></svg></a>
+          <a href="https://www.businessnsw.com/members/sydney-hills-business-chamber-member" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 9H3v9h3V9zM4.5 4a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM21 18h-3v-4.5c0-1.2-.4-2-1.5-2s-1.5.8-1.5 2V18h-3V9h3v1.2c.5-.8 1.4-1.4 2.7-1.4 2 0 3.3 1.3 3.3 4V18z"/></svg></a>
+          <a href="https://www.sydneyhillsbusiness.com.au/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <a href="https://www.sydneyhillsbusiness.com.au/about/welcome-aboard/" target="_blank" rel="noopener noreferrer">About Us</a>
+        <a href="https://www.sydneyhillsbusiness.com.au/about/about-membership/" target="_blank" rel="noopener noreferrer">Membership</a>
+        <a href="#programs">Programs</a>
+        <a href="#testi">Member Stories</a>
+        <a href="https://www.sydneyhillsbusiness.com.au/events-calendar/" target="_blank" rel="noopener noreferrer">Events</a>
+      </div>
+      <div class="foot-col">
+        <h5>Members</h5>
+        <a href="https://www.sydneyhillsbusiness.com.au/members/member-directory/" target="_blank" rel="noopener noreferrer">Member Directory</a>
+        <a href="https://www.sydneyhillsbusiness.com.au/myboard/" target="_blank" rel="noopener noreferrer">MyBoard</a>
+        <a href="https://www.sydneyhillsbusiness.com.au/members/partners-and-sponsors/" target="_blank" rel="noopener noreferrer">Partners &amp; Sponsors</a>
+        <a href="https://www.sydneyhillsbusiness.com.au/members/member-resources/" target="_blank" rel="noopener noreferrer">Member Resources</a>
+        <a href="https://sydneyhillsbusiness.wavecrm.com.au/login" target="_blank" rel="noopener noreferrer">Member Login</a>
+      </div>
+      <div class="foot-col">
+        <h5>Get In Touch</h5>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg><span>16 Brookhollow Ave,<br>Norwest NSW 2153</span></div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><a href="tel:0296593366" style="margin:0">(02) 9659 3366</a></span></div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8"/></svg><span><a href="mailto:membership@sydneyhillsbusiness.com.au" style="margin:0;word-break:break-word">membership@sydneyhillsbusiness.com.au</a></span></div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Mon–Fri, closes 5pm</span></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="yr"></span> Sydney Hills Business Chamber. All rights reserved.</p>
+      <div class="links"><a href="https://www.sydneyhillsbusiness.com.au/" target="_blank" rel="noopener noreferrer">Privacy</a><a href="https://www.sydneyhillsbusiness.com.au/" target="_blank" rel="noopener noreferrer">Terms</a><a href="https://www.sydneyhillsbusiness.com.au/contact-us/" target="_blank" rel="noopener noreferrer">Contact</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Header scroll state
+const header=document.getElementById('header');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40));
+
+// Scroll reveal
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+
+// Animated counters
+const counters=document.querySelectorAll('.num[data-count]');
+const cio=new IntersectionObserver((es)=>{es.forEach(e=>{
+  if(e.isIntersecting){
+    const el=e.target,target=+el.dataset.count,suf=el.dataset.suffix||'';
+    let cur=0;const step=target/55;
+    const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t);}el.textContent=Math.floor(cur)+suf;},20);
+    cio.unobserve(el);
+  }
+});},{threshold:.6});
+counters.forEach(c=>cio.observe(c));
+
+// Year
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// Mobile menu (simple scroll-to via anchor; toggle just scrolls to nav for demo)
+document.querySelector('.menu-toggle').addEventListener('click',()=>{document.getElementById('about').scrollIntoView({behavior:'smooth'});});
+
+// Safety net: never let a bare "#" placeholder navigate the frame
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+</script>
+</body>
+</html>
